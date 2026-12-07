@@ -6,8 +6,8 @@ function weeklyReport(tasks, now) {
   const done = tasks.filter(t => t.done).length;
   const late = overdue(tasks, now).length;
   const noDue = tasks.filter(t => !t.due).length;
-  const sorted = tasks.sort((a, b) => a.due.localeCompare(b.due));
-  const next = sorted.find(t => !t.done && t.due >= today);
+  const upcoming = tasks.filter(t => !t.done && t.due).sort((a, b) => a.due.localeCompare(b.due));
+  const next = upcoming.find(t => t.due >= today);
   const nextTitle = next ? next.title : 'không có';
   return `Tổng ${tasks.length} · Xong ${done} · Quá hạn ${late} · Chưa có hạn ${noDue} · Gần nhất: ${nextTitle}`;
 }
